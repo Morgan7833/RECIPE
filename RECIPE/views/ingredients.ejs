@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingredients · Recipe Box</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <p class="eyebrow">The pantry</p>
+                <h1>Ingredients</h1>
+                <p>Manage the ingredients recipes can be built from.</p>
+            </div>
+            <a class="btn btn-gold" href="/ingredient/new">+ New Ingredient</a>
+        </div>
+
+        <% if (data.length === 0) { %>
+            <div class="empty-state">
+                <h2>No ingredients yet</h2>
+                <p>Add ingredients here before you can build a recipe.</p>
+                <a class="btn btn-primary" href="/ingredient/new" style="margin-top: 12px;">Add your first ingredient</a>
+            </div>
+        <% } else { %>
+            <div class="ingredient-table">
+                <% data.forEach(item => { %>
+                    <div class="ingredient-row">
+                        <div class="ingredient-row__thumb">
+                            <img src="<%= item.image %>" alt="<%= item.title %>">
+                        </div>
+                        <div class="ingredient-row__title"><%= item.title %></div>
+                        <div class="ingredient-row__desc"><%= item.description %></div>
+                        <div class="ingredient-row__actions">
+                            <a class="btn btn-outline btn-sm" href="/ingredient/<%= item._id %>/edit">Edit</a>
+                            <form action="/ingredient/<%= item._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this ingredient?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</body>
+
+</html>

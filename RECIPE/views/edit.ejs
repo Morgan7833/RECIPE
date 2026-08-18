@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Recipe · Recipe Box</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="container container--narrow">
+        <div class="page-header" style="margin-top: 32px;">
+            <div>
+                <p class="eyebrow">Editing</p>
+                <h1><%= data.title %></h1>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <form method="POST" action="/recipe/<%= data._id %>?_method=PUT">
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" name="title" id="title" required value="<%= data.title %>">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" name="description" id="description" required value="<%= data.description %>">
+                </div>
+                <div class="form-group">
+                    <label for="ingredients">Ingredients</label>
+                    <select name="ingredients" id="ingredients" multiple>
+                        <% allIngredients.forEach(item => { %>
+                            <option value="<%= item._id %>" <% if (data.ingredients.some(i => i._id.toString() === item._id.toString())) { %>selected<% } %>>
+                                <%= item.title %>
+                            </option>
+                        <% }) %>
+                    </select>
+                    <p class="hint">Hold Ctrl / Cmd to select multiple ingredients.</p>
+                </div>
+                <div class="form-group">
+                    <label for="image">Image URL</label>
+                    <input type="text" name="image" id="image" required value="<%= data.image %>">
+                    <p class="hint">Points at the uploaded image path; change it to swap the picture.</p>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                    <a href="/recipe" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

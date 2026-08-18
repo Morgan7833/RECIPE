@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= data.title %> · Recipe Box</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="container container--narrow">
+        <p class="eyebrow" style="margin-top: 32px;"><a href="/recipe">&larr; Back to recipes</a></p>
+
+        <div class="recipe-detail">
+            <div class="recipe-detail__media">
+                <img src="<%= data.image %>" alt="<%= data.title %>">
+            </div>
+            <div class="recipe-detail__body">
+                <h1><%= data.title %></h1>
+
+                <h2>Description</h2>
+                <p><%= data.description %></p>
+
+                <h2>Ingredients</h2>
+                <ul>
+                    <% data.ingredients.forEach(item => { %>
+                        <li><%= item.title %></li>
+                    <% }) %>
+                </ul>
+
+                <div class="recipe-detail__actions">
+                    <a class="btn btn-outline" href="/recipe/<%= data._id %>/edit">Edit</a>
+                    <form action="/recipe/delete/<%= data._id %>?_method=DELETE" method="POST">
+                        <input type="hidden" name="id" value="<%= data._id %>">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

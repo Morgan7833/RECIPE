@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Recipe · Recipe Box</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="container container--narrow">
+        <div class="page-header" style="margin-top: 32px;">
+            <div>
+                <p class="eyebrow">Add to the box</p>
+                <h1>New Recipe</h1>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <% if (data.length === 0) { %>
+                <div class="alert alert-error">
+                    You don't have any ingredients yet. <a href="/ingredient/new">Add one first</a>, then come back here.
+                </div>
+            <% } %>
+            <form method="POST" action="/recipe" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" name="title" id="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" name="description" id="description" required>
+                </div>
+                <div class="form-group">
+                    <label for="ingredients">Ingredients</label>
+                    <select name="ingredients" id="ingredients" multiple>
+                        <% data.forEach(item => { %>
+                            <option value="<%= item._id %>"><%= item.title %></option>
+                        <% }) %>
+                    </select>
+                    <p class="hint">Hold Ctrl / Cmd to select multiple ingredients.</p>
+                </div>
+                <div class="form-group">
+                    <label for="image">Image</label>
+                    <label class="dropzone" for="image">
+                        <span>Drop your file here, or click to browse</span>
+                        <input type="file" name="image" id="image" accept="image/*" hidden required>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save recipe</button>
+                    <a href="/recipe" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

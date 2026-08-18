@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Box</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <p class="eyebrow">Your kitchen, catalogued</p>
+                <h1>Recipes</h1>
+                <p>Everything you've saved, ready to cook again.</p>
+            </div>
+            <a class="btn btn-gold" href="/recipe/new">+ New Recipe</a>
+        </div>
+
+        <form class="search-bar" action="/recipe" method="GET">
+            <input type="search" name="search" placeholder="Search recipes by title..." value="<%= typeof search !== 'undefined' ? search : '' %>">
+            <button type="submit" class="btn btn-outline">Search</button>
+            <% if (typeof search !== 'undefined' && search) { %>
+                <a class="btn btn-outline" href="/recipe">Clear</a>
+            <% } %>
+        </form>
+
+        <% if (data.length === 0) { %>
+            <div class="empty-state">
+                <h2><% if (typeof search !== 'undefined' && search) { %>No recipes match "<%= search %>"<% } else { %>No recipes yet<% } %></h2>
+                <p>Start building your collection.</p>
+                <a class="btn btn-primary" href="/recipe/new" style="margin-top: 12px;">Add your first recipe</a>
+            </div>
+        <% } else { %>
+            <div class="recipe-grid">
+                <% data.forEach(item => { %>
+                    <div class="recipe-card">
+                        <div class="recipe-card__media">
+                            <img src="<%= item.image %>" alt="<%= item.title %>">
+                        </div>
+                        <div class="recipe-card__body">
+                            <h2><%= item.title %></h2>
+                            <p class="recipe-card__desc"><%= item.description %></p>
+                            <div class="chip-row">
+                                <% item.ingredients.forEach(ingredient => { %>
+                                    <span class="chip"><%= ingredient.title %></span>
+                                <% }) %>
+                            </div>
+                            <div class="recipe-card__actions">
+                                <a class="btn btn-outline btn-sm" href="/recipe/<%= item._id %>">View</a>
+                                <a class="btn btn-outline btn-sm" href="/recipe/<%= item._id %>/edit">Edit</a>
+                                <form action="/recipe/delete/<%= item._id %>?_method=DELETE" method="POST">
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</body>
+
+</html>

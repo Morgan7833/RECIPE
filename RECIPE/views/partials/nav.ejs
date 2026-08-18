@@ -1,0 +1,16 @@
+<nav class="navbar">
+    <div class="navbar__inner">
+        <a class="navbar__brand" href="/recipe">🍲 Recipe Box</a>
+        <div class="navbar__links">
+            <a href="/recipe">Recipes</a>
+            <a href="/recipe/new">Add Recipe</a>
+            <a href="/ingredient/manage">Ingredients</a>
+            <% if (typeof user !== 'undefined' && user) { %>
+                <span class="navbar__user"><%= user.username %></span>
+                <form action="/user/logout" method="POST">
+                    <button type="submit" class="navbar__logout">Log out</button>
+                </form>
+            <% } %>
+        </div>
+    </div>
+</nav>

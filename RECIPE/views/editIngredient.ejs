@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Ingredient · Recipe Box</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="container container--narrow">
+        <div class="page-header" style="margin-top: 32px;">
+            <div>
+                <p class="eyebrow">Editing</p>
+                <h1><%= data.title %></h1>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="ingredient-row__thumb" style="width: 72px; height: 72px; margin-bottom: 18px;">
+                <img src="<%= data.image %>" alt="<%= data.title %>">
+            </div>
+            <form method="POST" action="/ingredient/<%= data._id %>?_method=PUT" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="title">Name</label>
+                    <input type="text" name="title" id="title" required value="<%= data.title %>">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" name="description" id="description" required value="<%= data.description %>">
+                </div>
+                <div class="form-group">
+                    <label for="image">Replace image</label>
+                    <label class="dropzone" for="image">
+                        <span>Drop a new file here, or click to browse</span>
+                        <input type="file" name="image" id="image" accept="image/*" hidden>
+                    </label>
+                    <p class="hint">Leave empty to keep the current image.</p>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                    <a href="/ingredient/manage" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

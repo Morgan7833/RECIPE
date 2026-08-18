@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Ingredient · Recipe Box</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="container container--narrow">
+        <div class="page-header" style="margin-top: 32px;">
+            <div>
+                <p class="eyebrow">Stock the pantry</p>
+                <h1>New Ingredient</h1>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <form method="POST" action="/ingredient" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="title">Name</label>
+                    <input type="text" name="title" id="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" name="description" id="description" required>
+                </div>
+                <div class="form-group">
+                    <label for="image">Image</label>
+                    <label class="dropzone" for="image">
+                        <span>Drop your file here, or click to browse</span>
+                        <input type="file" name="image" id="image" accept="image/*" hidden required>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save ingredient</button>
+                    <a href="/ingredient/manage" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
